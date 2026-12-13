@@ -22,7 +22,7 @@ const font = (file) => readFileSync(new URL(`assets/fonts/${file}.woff2`, repo))
 
 const name = 'Rishikesh S';
 const handle = 'rkeshs';
-const tagline = ['Full-stack engineer.', 'TypeScript, fast backends, practical AI workflows.'];
+const tagline = ['Software engineer.', 'Web apps end to end: TypeScript, React, PostgreSQL.'];
 
 // The terminal window: a git log of the landscape itself.
 // Each line is graph characters, then a hash, an optional (ref), and a message.
@@ -44,14 +44,16 @@ const session = {
 
 // Each group has its own tile colour. [label, icon key in scripts/icons.json]
 const groups = [
-  { name: 'Languages', color: '#4B6788', skills: [['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['Python', 'python'], ['Java', 'openjdk'], ['C++', 'cplusplus'], ['Solidity', 'solidity']] },
-  { name: 'Frontend', color: '#8C4F71', skills: [['React', 'react'], ['Next.js', 'nextdotjs'], ['React Native', 'react'], ['Remotion', 'film-strip'], ['Tailwind CSS', 'tailwindcss'], ['shadcn/ui', 'shadcnui']] },
-  { name: 'Backend and data', color: '#3F6E57', skills: [['Node.js', 'nodedotjs'], ['Express', 'express'], ['Hono', 'hono'], ['FastAPI', 'fastapi'], ['Spring Boot', 'springboot'], ['PostgreSQL', 'postgresql'], ['Redis', 'redis'], ['Drizzle', 'drizzle']] },
+  { name: 'Languages', color: '#4B6788', skills: [['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['Python', 'python'], ['Java', 'openjdk'], ['C++', 'cplusplus']] },
+  { name: 'Frontend', color: '#8C4F71', skills: [['React', 'react'], ['Next.js', 'nextdotjs'], ['Remotion', 'film-strip'], ['Tailwind CSS', 'tailwindcss']] },
+  { name: 'Backend and data', color: '#3F6E57', skills: [['Node.js', 'nodedotjs'], ['Express', 'express'], ['Hono', 'hono'], ['FastAPI', 'fastapi'], ['Spring Boot', 'springboot'], ['PostgreSQL', 'postgresql'], ['Drizzle', 'drizzle']] },
   { name: 'Cloud and infra', color: '#2F7A80', skills: [['AWS', 'amazonwebservices'], ['Vercel', 'vercel'], ['Docker', 'docker'], ['Serverless', 'serverless'], ['Linux', 'linux']] },
-  { name: 'Tooling and quality', color: '#9A6B22', skills: [['Git', 'git'], ['GitHub', 'github'], ['Vitest', 'vitest'], ['Turborepo', 'turborepo'], ['Bun', 'bun'], ['Zod', 'zod'], ['Sentry', 'sentry'], ['PostHog', 'posthog'], ['Mixpanel', 'mixpanel']] },
+  { name: 'Tooling and quality', color: '#9A6B22', skills: [['Git', 'git'], ['Vitest', 'vitest'], ['Turborepo', 'turborepo'], ['Bun', 'bun'], ['Zod', 'zod'], ['Sentry', 'sentry'], ['PostHog', 'posthog']] },
   { name: 'Auth', color: '#B2573C', skills: [['Clerk', 'clerk'], ['Better Auth', 'betterauth']] },
-  { name: 'AI', color: '#6B5BB5', skills: [['AI agents', 'robot'], ['RAG', 'file-magnifying-glass'], ['AI SDK', 'vercel'], ['Mastra', 'graph']] },
+  { name: 'AI', color: '#6B5BB5', skills: [['AI APIs', 'robot'], ['AI SDK', 'vercel']] },
 ];
+
+const skillCount = groups.reduce((count, group) => count + group.skills.length, 0);
 
 // width is the label's width at 17px Instrument Sans 600, measured in a browser.
 const links = [
@@ -417,7 +419,7 @@ function wide() {
   const win = { x: 72, y: 148, w: 1056, bar: 46, r: 18 };
   const gridY = win.y + 204;
   const pitch = 104;
-  const rows = 5;
+  const rows = Math.ceil(skillCount / 8);
   win.h = gridY - win.y + (rows - 1) * pitch + 56 + 30 + 46;
   win.bottom = 104;
   // the terminal overlaps the bottom edge of the skills window, like a second window on a desktop
@@ -437,7 +439,7 @@ function narrow() {
   const win = { x: 20, y: 116, w: 560, bar: 46, r: 18 };
   const gridY = win.y + 222;
   const pitch = 118;
-  const rows = 10;
+  const rows = Math.ceil(skillCount / 4);
   win.h = gridY - win.y + (rows - 1) * pitch + 62 + 34 + 26;
   win.bottom = 96;
   const term = { x: 20, y: win.y + win.h + 18, w: 560, bar: 42, r: 16, pad: 24, size: 16, lead: 27 };
